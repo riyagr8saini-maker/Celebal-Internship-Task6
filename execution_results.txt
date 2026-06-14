@@ -1,0 +1,68 @@
+Reading CSV file into a DataFrame...
+
+---- Data Schema ----
+root
+ |-- Row ID: integer (nullable = true)
+ |-- Order ID: string (nullable = true)
+ |-- Order Date: string (nullable = true)
+ |-- Ship Date: string (nullable = true)
+ |-- Ship Mode: string (nullable = true)
+ |-- Customer ID: string (nullable = true)
+ |-- Customer Name: string (nullable = true)
+ |-- Segment: string (nullable = true)
+ |-- Country: string (nullable = true)
+ |-- City: string (nullable = true)
+ |-- State: string (nullable = true)
+ |-- Postal Code: integer (nullable = true)
+ |-- Region: string (nullable = true)
+ |-- Product ID: string (nullable = true)
+ |-- Category: string (nullable = true)
+ |-- Sub-Category: string (nullable = true)
+ |-- Product Name: string (nullable = true)
+ |-- Sales: double (nullable = true)
+ |-- Quantity: integer (nullable = true)
+ |-- Discount: double (nullable = true)
+ |-- Profit: double (nullable = true)
+
+
+---- First 5 Rows ----
++------+--------------+----------+----------+--------------+-----------+---------------+---------+-------------+---------------+----------+-----------+------+---------------+---------------+------------+--------------------+--------+--------+--------+--------+
+|Row ID|      Order ID|Order Date| Ship Date|     Ship Mode|Customer ID|  Customer Name|  Segment|      Country|           City|     State|Postal Code|Region|     Product ID|       Category|Sub-Category|        Product Name|   Sales|Quantity|Discount|  Profit|
++------+--------------+----------+----------+--------------+-----------+---------------+---------+-------------+---------------+----------+-----------+------+---------------+---------------+------------+--------------------+--------+--------+--------+--------+
+|     1|CA-2016-152156| 11/8/2016|11/11/2016|  Second Class|   CG-12520|    Claire Gute| Consumer|United States|      Henderson|  Kentucky|      42420| South|FUR-BO-10001798|      Furniture|   Bookcases|Bush Somerset Col...|  261.96|       2|     0.0| 41.9136|
+|     2|CA-2016-152156| 11/8/2016|11/11/2016|  Second Class|   CG-12520|    Claire Gute| Consumer|United States|      Henderson|  Kentucky|      42420| South|FUR-CH-10000454|      Furniture|      Chairs|Hon Deluxe Fabric...|  731.94|       3|     0.0| 219.582|
+|     3|CA-2016-138688| 6/12/2016| 6/16/2016|  Second Class|   DV-13045|Darrin Van Huff|Corporate|United States|    Los Angeles|California|      90036|  West|OFF-LA-10000240|Office Supplies|      Labels|Self-Adhesive Add...|   14.62|       2|     0.0|  6.8714|
+|     4|US-2015-108966|10/11/2015|10/18/2015|Standard Class|   SO-20335| Sean O'Donnell| Consumer|United States|Fort Lauderdale|   Florida|      33311| South|FUR-TA-10000577|      Furniture|      Tables|Bretford CR4500 S...|957.5775|       5|    0.45|-383.031|
+|     5|US-2015-108966|10/11/2015|10/18/2015|Standard Class|   SO-20335| Sean O'Donnell| Consumer|United States|Fort Lauderdale|   Florida|      33311| South|OFF-ST-10000760|Office Supplies|     Storage|Eldon Fold 'N Rol...|  22.368|       2|     0.2|  2.5164|
++------+--------------+----------+----------+--------------+-----------+---------------+---------+-------------+---------------+----------+-----------+------+---------------+---------------+------------+--------------------+--------+--------+--------+--------+
+only showing top 5 rows
+
+
+
+---- Transformations & Filtering ----
+Total High-Value West Sales: 374
++---------------+------+--------+
+|  Customer_Name|Region|   Sales|
++---------------+------+--------+
+|Brosina Hoffman|  West| 907.152|
+|Brosina Hoffman|  West|1706.184|
+|Brosina Hoffman|  West| 911.424|
+|    Emily Burns|  West| 1044.63|
+|  Brendan Sweed|  West|1113.024|
++---------------+------+--------+
+only showing top 5 rows
+
+
+
+---- Wide Transformations & Saving Data ----
+
+---- Aggregated Data ----
++---------------+------------+-----------+
+|       Category|Total_Orders|Total_Sales|
++---------------+------------+-----------+
+|Office Supplies|          83|  106711.08|
+|      Furniture|         165|  169998.06|
+|     Technology|         126|  172938.42|
++---------------+------------+-----------+
+
+Saving data to Parquet format...
